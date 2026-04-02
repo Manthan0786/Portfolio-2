@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo Black", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #f6f0e4;
+  --color-bg-dim: #ebe3d3;
+  --color-ink: #0d0d0d;
+  --color-accent: #ff3d00;
+  --color-accent-soft: #ff6b45;
+  --color-lime: #c8ff00;
+  --color-card: #fffef8;
+  /* Extra accents — richer field like singhinusa-style neo-brutal portfolios */
+  --color-sky: #7dd3fc;
+  --color-sky-deep: #38bdf8;
+  --color-pink: #ff6b9d;
+  --color-pink-deep: #f43f5e;
+  --color-violet: #c4b5fd;
+  --color-violet-deep: #8b5cf6;
+  --color-mint: #6ee7b7;
+  --color-mint-deep: #34d399;
+  --color-amber: #fcd34d;
+  --color-amber-deep: #f59e0b;
+
+  --shadow-brutal: 6px 6px 0 0 var(--color-ink);
+  --shadow-brutal-sm: 4px 4px 0 0 var(--color-ink);
+}
+
+/* Hero mesh + grid: keeps motion cheap, works with reduced-motion folks via static layers */
+.hero-mesh {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgb(125 211 252 / 0.55), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgb(196 181 253 / 0.5), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 70% 85%, rgb(255 107 157 / 0.35), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgb(200 255 0 / 0.35), transparent 50%),
+    radial-gradient(ellipse 55% 50% at 50% 50%, rgb(255 61 0 / 0.08), transparent 65%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(13 13 13 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(13 13 13 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-stripes {
+  background-image: repeating-linear-gradient(
+    -18deg,
+    transparent,
+    transparent 14px,
+    rgb(13 13 13 / 0.04) 14px,
+    rgb(13 13 13 / 0.04) 16px
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-bg font-body text-ink antialiased;
+  }
+
+  a {
+    @apply text-accent underline decoration-2 underline-offset-[3px];
+  }
+
+  a:hover {
+    @apply text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-accent;
+  }
+}
